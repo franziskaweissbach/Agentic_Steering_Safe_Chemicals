@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-ga-steering"
+version = "1.0.0"
+description = "Agentic steering of evolutionary search for safe-and-sustainable-by-design chemicals"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=2.1",
+    "rdkit>=2024.3",
+    "mol_ga==0.2.1",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+# Only needed to run the search itself; the archived results are scored without them.
+llm = ["openai>=1.40", "anthropic>=0.40", "google-genai>=1.0"]
+dev = ["pytest>=8.0", "openai>=1.40", "google-genai>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["agentic_ga*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

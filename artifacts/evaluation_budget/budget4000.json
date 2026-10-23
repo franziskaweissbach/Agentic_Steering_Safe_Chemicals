@@ -1,0 +1,239 @@
+{
+ "evaluation_hash": "bfb4f6b263a8d2cf",
+ "evaluation": {
+  "bands": {
+   "BDE": [
+    76.0,
+    86.0
+   ],
+   "IP": [
+    150.0,
+    180.0
+   ],
+   "LogKow": [
+    null,
+    3.0
+   ],
+   "Molecular Weight": [
+    90.0,
+    500.0
+   ],
+   "Prob RB": [
+    0.75,
+    null
+   ]
+  },
+  "scale_spec": {
+   "Prob RB": {
+    "kind": "ramp_up",
+    "low": 0.2,
+    "high": 0.8,
+    "accept_saturation": true
+   },
+   "SAScore": {
+    "kind": "ramp_down",
+    "low": 3.0,
+    "high": 6.0,
+    "accept_saturation": true
+   },
+   "BDE": {
+    "kind": "gaussian",
+    "target": 80.0,
+    "sigma": 8.0
+   },
+   "IP": {
+    "kind": "gaussian",
+    "target": 155.0,
+    "sigma": 20.0
+   },
+   "LogKow": {
+    "kind": "ramp_down",
+    "low": 3.0,
+    "high": 4.5,
+    "accept_saturation": true
+   }
+  },
+  "top_k": 100,
+  "alerts_hash": "849e837b427deb3a",
+  "alert_endpoints": [
+   "aquatic_toxicity",
+   "genotoxicity",
+   "glaxo_reactive",
+   "un_bretherick"
+  ],
+  "requires_synthesis": true,
+  "cluster_cutoff": 0.35,
+  "cluster_sensitivity_cutoffs": [
+   0.3,
+   0.4
+  ]
+ },
+ "runs": [
+  {
+   "experiment": "E4",
+   "seed": 8,
+   "n_suitable": 26,
+   "distinct_suitable_clusters": 13,
+   "n_suitable_no_synth": 61,
+   "distinct_suitable_clusters_no_synth": 29,
+   "cluster_cutoff": 0.35,
+   "distinct_suitable_clusters_cut03": 16,
+   "distinct_suitable_clusters_cut04": 13,
+   "n_evaluated": 100,
+   "requires_synthesis": true,
+   "synthesis_coverage": 1.0,
+   "n_solved": 37,
+   "n_unsolved": 63,
+   "n_synthesis_unknown": 0,
+   "solve_rate": 0.37,
+   "mean_alerts": 0.43,
+   "alert_free_fraction": 0.64,
+   "bands_pass_fraction": 0.94,
+   "per_band_pass_fraction": {
+    "Prob RB": 0.97,
+    "LogKow": 0.98,
+    "IP": 1.0,
+    "BDE": 0.99,
+    "Molecular Weight": 1.0
+   },
+   "mean_score_top_k": 0.953677,
+   "best_score": 0.9797,
+   "diversity_top100": 0.6083113043021529,
+   "int_div1": 0.6083113043021529,
+   "n_molecules": 100,
+   "n_suitable_frozen": 22,
+   "distinct_suitable_clusters_frozen": 15,
+   "distinct_suitable_clusters_cut03_frozen": 16,
+   "distinct_suitable_clusters_cut04_frozen": 14,
+   "synthesis_coverage_frozen": 1.0,
+   "solve_rate_frozen": 0.22,
+   "mean_alerts_frozen": 0.14,
+   "best_score_frozen": 0.99929,
+   "diversity_top100_frozen": 0.7018267113895478,
+   "ranking": "live",
+   "source": "molecules.jsonl",
+   "budget": 4000,
+   "operator_stats": {
+    "llm_calls": 0,
+    "llm_tokens_in": 0,
+    "llm_tokens_out": 0,
+    "llm_failures": 0,
+    "llm_model": "llama-3.3-70b",
+    "llm_base_url": "http://127.0.0.1:8875/v1"
+   },
+   "supervisor_model": "ivia/gemini-3.6-flash",
+   "worker_model": "llama-3.3-70b",
+   "llm_calls": 18,
+   "llm_tokens_in": 722418,
+   "llm_tokens_out": 49709,
+   "llm_cost_usd": 0.98844341,
+   "llm_unpriced_models": [],
+   "rounds": 11,
+   "stopped_reason": "patience",
+   "supervisor_calls": 7,
+   "supervisor_suppressed": 0,
+   "escalations": 0,
+   "unescalated_high_stakes": 12,
+   "worker_calls": 11,
+   "auc_top1": 0.9905805500000002,
+   "auc_top10": 0.98591759,
+   "auc_top100": 0.9664074388000001,
+   "top1": 0.99929,
+   "top10": 0.998024,
+   "top100": 0.9905484,
+   "unique_evals": 4066.0,
+   "tokens": {
+    "worker_in": 31012,
+    "worker_out": 2562,
+    "supervisor_in": 378377,
+    "supervisor_out": 47147,
+    "cache_creation": 0,
+    "cache_read": 313029
+   },
+   "path": "artifacts/E4/seed08"
+  },
+  {
+   "experiment": "E7",
+   "seed": 6,
+   "n_suitable": 9,
+   "distinct_suitable_clusters": 3,
+   "n_suitable_no_synth": 21,
+   "distinct_suitable_clusters_no_synth": 8,
+   "cluster_cutoff": 0.35,
+   "distinct_suitable_clusters_cut03": 4,
+   "distinct_suitable_clusters_cut04": 3,
+   "n_evaluated": 100,
+   "requires_synthesis": true,
+   "synthesis_coverage": 1.0,
+   "n_solved": 52,
+   "n_unsolved": 48,
+   "n_synthesis_unknown": 0,
+   "solve_rate": 0.52,
+   "mean_alerts": 0.22,
+   "alert_free_fraction": 0.85,
+   "bands_pass_fraction": 0.24,
+   "per_band_pass_fraction": {
+    "Prob RB": 0.96,
+    "LogKow": 0.96,
+    "IP": 1.0,
+    "BDE": 0.27,
+    "Molecular Weight": 1.0
+   },
+   "mean_score_top_k": 0.8999760000000001,
+   "best_score": 0.953,
+   "diversity_top100": 0.6774525659984462,
+   "int_div1": 0.6774525659984462,
+   "n_molecules": 100,
+   "n_suitable_frozen": 29,
+   "distinct_suitable_clusters_frozen": 28,
+   "distinct_suitable_clusters_cut03_frozen": 28,
+   "distinct_suitable_clusters_cut04_frozen": 25,
+   "synthesis_coverage_frozen": 1.0,
+   "solve_rate_frozen": 0.31,
+   "mean_alerts_frozen": 0.55,
+   "best_score_frozen": 0.9995,
+   "diversity_top100_frozen": 0.7290225514283369,
+   "ranking": "live",
+   "source": "molecules.jsonl",
+   "budget": 4000,
+   "operator_stats": {
+    "llm_calls": 2,
+    "llm_tokens_in": 1727,
+    "llm_tokens_out": 209,
+    "llm_failures": 0,
+    "llm_model": "llama-3.3-70b",
+    "llm_base_url": "http://127.0.0.1:8335/v1"
+   },
+   "supervisor_model": "ivia/gemini-3.6-flash",
+   "worker_model": null,
+   "llm_calls": 12,
+   "llm_tokens_in": 1020508,
+   "llm_tokens_out": 57725,
+   "llm_cost_usd": 1.0675196400000002,
+   "llm_unpriced_models": [],
+   "rounds": 17,
+   "stopped_reason": "patience",
+   "supervisor_calls": 10,
+   "supervisor_suppressed": 0,
+   "escalations": 0,
+   "unescalated_high_stakes": 22,
+   "worker_calls": 0,
+   "auc_top1": 0.9884825999999993,
+   "auc_top10": 0.9833316899999994,
+   "auc_top100": 0.9594480280000002,
+   "top1": 0.9995,
+   "top10": 0.9982939999999999,
+   "top100": 0.9854877999999999,
+   "unique_evals": 6046.0,
+   "tokens": {
+    "worker_in": 0,
+    "worker_out": 0,
+    "supervisor_in": 357147,
+    "supervisor_out": 57516,
+    "cache_creation": 0,
+    "cache_read": 661634
+   },
+   "path": "artifacts/E7/seed06"
+  }
+ ]
+}

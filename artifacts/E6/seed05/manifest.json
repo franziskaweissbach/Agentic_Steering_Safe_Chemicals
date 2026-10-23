@@ -1,0 +1,204 @@
+{
+ "arm": "E6",
+ "seed": 5,
+ "libraries": {
+  "python": "3.12.13",
+  "rdkit": "2026.03.5",
+  "numpy": "2.5.1",
+  "mol_ga": "0.2.1"
+ },
+ "config_hash": "b6328fd7086b19a8",
+ "config": {
+  "campaign": {
+   "arm": "E6",
+   "generations_per_round": 10,
+   "max_rounds": null,
+   "use_worker": true,
+   "use_supervisor": false,
+   "apply_worker_actions": true,
+   "blocked_tools": [],
+   "adaptive_cadence": false,
+   "supervisor_every_round": false,
+   "max_supervisor_calls": 12,
+   "periodic_rounds": 3,
+   "periodic_evals": 2000,
+   "flag_rate_trigger": 0.2,
+   "entropy_floor": null,
+   "entropy_drop": null,
+   "cluster_evenness_floor": 0.7533,
+   "cluster_entropy_drop": 0.2036,
+   "largest_cluster_ceiling": 0.2,
+   "cluster_cutoff": 0.35,
+   "stagnation_rounds": 3,
+   "budget_checkpoints": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "max_unique_evals": 10000,
+  "scoring_config": {
+   "score_mode": "scaled",
+   "require_phenol": true,
+   "manual_scoring_components": [
+    {
+     "prop": "Prob RB",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "SAScore",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "BDE",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "IP",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "LogKow",
+     "goal": "maximize",
+     "weight": 1.0
+    }
+   ],
+   "scale_spec": {
+    "Prob RB": {
+     "kind": "ramp_up",
+     "low": 0.2,
+     "high": 0.8,
+     "accept_saturation": true
+    },
+    "SAScore": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 6.0,
+     "accept_saturation": true
+    },
+    "BDE": {
+     "kind": "gaussian",
+     "target": 80.0,
+     "sigma": 8.0
+    },
+    "IP": {
+     "kind": "gaussian",
+     "target": 155.0,
+     "sigma": 20.0
+    },
+    "LogKow": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 4.5,
+     "accept_saturation": true
+    }
+   },
+   "wanted_substructures": [],
+   "unwanted_substructures": []
+  },
+  "n_alerts_exposed": 0,
+  "n_alerts_filtered": 0,
+  "start_population": {
+   "seed": 5,
+   "size": 120,
+   "source": "backend/app/src/data/processed_default_data.parquet",
+   "filter": "contains [OH]c1ccccc1, canonicalised, deduplicated",
+   "hash": "ee7e2457892f97e1"
+  },
+  "alerts_file_hash": "d237eefc98688859",
+  "dry_run": false,
+  "local_dev": false,
+  "scale_overridden": false,
+  "population_size": 120,
+  "offspring_size": 70,
+  "patience": 10,
+  "patience_overridden": false,
+  "local_context_limit": null,
+  "worker": "ChatWorker",
+  "worker_model": "llama-3.3-70b",
+  "worker_base_url": "http://127.0.0.1:8335/v1",
+  "supervisor_base_url": null,
+  "supervisor": null,
+  "supervisor_model": null,
+  "supervisor_provider": null,
+  "supervisor_tools": [
+   "inspect_population",
+   "adjust_objective",
+   "add_constraint",
+   "prune_population",
+   "request_llm_edit",
+   "ask_expert",
+   "note",
+   "stop_campaign"
+  ],
+  "supervisor_history_turns": null,
+  "operator_batch_size": null,
+  "diverse_selection": true,
+  "diversity_prompt": true,
+  "expert": null,
+  "experiment": {
+   "name": "E6",
+   "description": "worker tier only, its drop decisions applied directly",
+   "isolates": "what the cheap tier contributes alone",
+   "population_size": 120,
+   "offspring_size": 70,
+   "max_unique_evals": 10000,
+   "freq_log": 100,
+   "patience": 10,
+   "diverse_selection": true,
+   "diversity_prompt": true,
+   "llm_operators": false,
+   "use_worker": true,
+   "use_supervisor": false,
+   "apply_worker_actions": true,
+   "blocked_tools": [],
+   "filter_alerts": false,
+   "supervisor_model": null,
+   "supervisor_on_worker_endpoint": false,
+   "supervisor_every_round": false,
+   "generations_per_round": 10,
+   "max_supervisor_calls": 12
+  },
+  "gateway_base_url": "<configured at run time>"
+ },
+ "results": {
+  "arm": "E6",
+  "seed": 5,
+  "rounds": 5,
+  "stopped_reason": "patience",
+  "supervisor_calls": 0,
+  "supervisor_suppressed": 0,
+  "escalations": 0,
+  "unescalated_high_stakes": 0,
+  "worker_calls": 5,
+  "tokens": {
+   "worker_in": 14373,
+   "worker_out": 1047,
+   "supervisor_in": 0,
+   "supervisor_out": 0,
+   "cache_creation": 0,
+   "cache_read": 0
+  },
+  "auc_top1": 0.9908249000000001,
+  "auc_top10": 0.9858096900000001,
+  "auc_top100": 0.9628425045,
+  "top1": 0.9995,
+  "top10": 0.99848,
+  "top100": 0.9862901,
+  "unique_evals": 1505.0,
+  "max_unique_evals": 10000.0,
+  "stale_generations": 10.0,
+  "barren_generations": 0.0,
+  "rejected_unique": 0.0,
+  "rejected_calls": 0.0,
+  "supervisor_calls_per_1k_evals": 0.0,
+  "mean_cadence": 10.0,
+  "results_hash": "78ea04983f140c7f"
+ },
+ "events": 25,
+ "experiment": "E6"
+}

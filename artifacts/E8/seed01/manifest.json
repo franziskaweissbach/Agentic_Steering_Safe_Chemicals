@@ -1,0 +1,204 @@
+{
+ "arm": "E8",
+ "seed": 1,
+ "libraries": {
+  "python": "3.12.13",
+  "rdkit": "2026.03.5",
+  "numpy": "2.5.1",
+  "mol_ga": "0.2.1"
+ },
+ "config_hash": "39be4f5eba1e26e5",
+ "config": {
+  "campaign": {
+   "arm": "E8",
+   "generations_per_round": 10,
+   "max_rounds": null,
+   "use_worker": true,
+   "use_supervisor": true,
+   "apply_worker_actions": false,
+   "blocked_tools": [],
+   "adaptive_cadence": false,
+   "supervisor_every_round": false,
+   "max_supervisor_calls": 12,
+   "periodic_rounds": 3,
+   "periodic_evals": 2000,
+   "flag_rate_trigger": 0.2,
+   "entropy_floor": null,
+   "entropy_drop": null,
+   "cluster_evenness_floor": 0.7533,
+   "cluster_entropy_drop": 0.2036,
+   "largest_cluster_ceiling": 0.2,
+   "cluster_cutoff": 0.35,
+   "stagnation_rounds": 3,
+   "budget_checkpoints": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "max_unique_evals": 10000,
+  "scoring_config": {
+   "score_mode": "scaled",
+   "require_phenol": true,
+   "manual_scoring_components": [
+    {
+     "prop": "Prob RB",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "SAScore",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "BDE",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "IP",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "LogKow",
+     "goal": "maximize",
+     "weight": 1.0
+    }
+   ],
+   "scale_spec": {
+    "Prob RB": {
+     "kind": "ramp_up",
+     "low": 0.2,
+     "high": 0.8,
+     "accept_saturation": true
+    },
+    "SAScore": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 6.0,
+     "accept_saturation": true
+    },
+    "BDE": {
+     "kind": "gaussian",
+     "target": 80.0,
+     "sigma": 8.0
+    },
+    "IP": {
+     "kind": "gaussian",
+     "target": 155.0,
+     "sigma": 20.0
+    },
+    "LogKow": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 4.5,
+     "accept_saturation": true
+    }
+   },
+   "wanted_substructures": [],
+   "unwanted_substructures": []
+  },
+  "n_alerts_exposed": 0,
+  "n_alerts_filtered": 0,
+  "start_population": {
+   "seed": 1,
+   "size": 120,
+   "source": "backend/app/src/data/processed_default_data.parquet",
+   "filter": "contains [OH]c1ccccc1, canonicalised, deduplicated",
+   "hash": "965597c67ec11ec5"
+  },
+  "alerts_file_hash": "d237eefc98688859",
+  "dry_run": false,
+  "local_dev": false,
+  "scale_overridden": false,
+  "population_size": 120,
+  "offspring_size": 70,
+  "patience": 10,
+  "patience_overridden": false,
+  "local_context_limit": null,
+  "worker": "ChatWorker",
+  "worker_model": "llama-3.3-70b",
+  "worker_base_url": "http://127.0.0.1:8335/v1",
+  "supervisor_base_url": "http://127.0.0.1:8335/v1",
+  "supervisor": "OpenAICompatSupervisor",
+  "supervisor_model": "llama-3.3-70b",
+  "supervisor_provider": "openai_compat",
+  "supervisor_tools": [
+   "inspect_population",
+   "adjust_objective",
+   "add_constraint",
+   "prune_population",
+   "request_llm_edit",
+   "ask_expert",
+   "note",
+   "stop_campaign"
+  ],
+  "supervisor_history_turns": 8,
+  "operator_batch_size": null,
+  "diverse_selection": true,
+  "diversity_prompt": true,
+  "expert": null,
+  "experiment": {
+   "name": "E8",
+   "description": "E4 with the supervisor also running on llama-3.3-70b",
+   "isolates": "supervisor model capability, holding architecture, digest, tools and triggers fixed",
+   "population_size": 120,
+   "offspring_size": 70,
+   "max_unique_evals": 10000,
+   "freq_log": 100,
+   "patience": 10,
+   "diverse_selection": true,
+   "diversity_prompt": true,
+   "llm_operators": false,
+   "use_worker": true,
+   "use_supervisor": true,
+   "apply_worker_actions": false,
+   "blocked_tools": [],
+   "filter_alerts": false,
+   "supervisor_model": "llama-3.3-70b",
+   "supervisor_on_worker_endpoint": true,
+   "supervisor_every_round": false,
+   "generations_per_round": 10,
+   "max_supervisor_calls": 12
+  },
+  "gateway_base_url": "<configured at run time>"
+ },
+ "results": {
+  "arm": "E8",
+  "seed": 1,
+  "rounds": 1,
+  "stopped_reason": "agent_stop: The campaign has converged to a set of high-quality candidate molecules that meet the requirements for phenolic antioxidants. Further spending is not justified.",
+  "supervisor_calls": 1,
+  "supervisor_suppressed": 0,
+  "escalations": 0,
+  "unescalated_high_stakes": 0,
+  "worker_calls": 1,
+  "tokens": {
+   "worker_in": 2777,
+   "worker_out": 249,
+   "supervisor_in": 36016,
+   "supervisor_out": 484,
+   "cache_creation": 0,
+   "cache_read": 0
+  },
+  "auc_top1": 0.9919586499999999,
+  "auc_top10": 0.9825433150500001,
+  "auc_top100": 0.90673624739,
+  "top1": 0.99917,
+  "top10": 0.991426,
+  "top100": 0.9205192,
+  "unique_evals": 587.0,
+  "max_unique_evals": 10000.0,
+  "stale_generations": 0.0,
+  "barren_generations": 0.0,
+  "rejected_unique": 0.0,
+  "rejected_calls": 0.0,
+  "supervisor_calls_per_1k_evals": 1.7035775127768313,
+  "mean_cadence": 10.0,
+  "results_hash": "996a0fd4c71d3123"
+ },
+ "events": 16,
+ "experiment": "E8"
+}

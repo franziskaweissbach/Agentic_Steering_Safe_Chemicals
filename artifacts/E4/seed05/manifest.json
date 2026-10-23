@@ -1,0 +1,200 @@
+{
+ "arm": "E4",
+ "seed": 5,
+ "libraries": {
+  "python": "3.12.13",
+  "rdkit": "2026.03.5",
+  "numpy": "2.5.1",
+  "mol_ga": "0.2.1"
+ },
+ "config_hash": "1a6145297542515e",
+ "config": {
+  "campaign": {
+   "arm": "E4",
+   "generations_per_round": 10,
+   "max_rounds": null,
+   "use_worker": true,
+   "use_supervisor": true,
+   "apply_worker_actions": false,
+   "blocked_tools": [],
+   "adaptive_cadence": false,
+   "max_supervisor_calls": 12,
+   "periodic_rounds": 3,
+   "periodic_evals": 2000,
+   "flag_rate_trigger": 0.2,
+   "entropy_floor": null,
+   "entropy_drop": null,
+   "cluster_evenness_floor": 0.7533,
+   "cluster_entropy_drop": 0.2036,
+   "largest_cluster_ceiling": 0.2,
+   "cluster_cutoff": 0.35,
+   "stagnation_rounds": 3,
+   "budget_checkpoints": [
+    0.25,
+    0.5,
+    0.75
+   ]
+  },
+  "max_unique_evals": 10000,
+  "scoring_config": {
+   "score_mode": "scaled",
+   "require_phenol": true,
+   "manual_scoring_components": [
+    {
+     "prop": "Prob RB",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "SAScore",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "BDE",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "IP",
+     "goal": "maximize",
+     "weight": 1.0
+    },
+    {
+     "prop": "LogKow",
+     "goal": "maximize",
+     "weight": 1.0
+    }
+   ],
+   "scale_spec": {
+    "Prob RB": {
+     "kind": "ramp_up",
+     "low": 0.2,
+     "high": 0.8,
+     "accept_saturation": true
+    },
+    "SAScore": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 6.0,
+     "accept_saturation": true
+    },
+    "BDE": {
+     "kind": "gaussian",
+     "target": 80.0,
+     "sigma": 8.0
+    },
+    "IP": {
+     "kind": "gaussian",
+     "target": 155.0,
+     "sigma": 20.0
+    },
+    "LogKow": {
+     "kind": "ramp_down",
+     "low": 3.0,
+     "high": 4.5,
+     "accept_saturation": true
+    }
+   },
+   "wanted_substructures": [],
+   "unwanted_substructures": []
+  },
+  "n_alerts_exposed": 0,
+  "start_population": {
+   "seed": 5,
+   "size": 120,
+   "source": "backend/app/src/data/processed_default_data.parquet",
+   "filter": "contains [OH]c1ccccc1, canonicalised, deduplicated",
+   "hash": "ee7e2457892f97e1"
+  },
+  "alerts_file_hash": "7124ba58af757c2a",
+  "dry_run": false,
+  "local_dev": false,
+  "scale_overridden": false,
+  "population_size": 120,
+  "offspring_size": 70,
+  "patience": 10,
+  "patience_overridden": false,
+  "local_context_limit": null,
+  "worker": "ChatWorker",
+  "worker_model": "llama-3.3-70b",
+  "worker_base_url": "http://127.0.0.1:8875/v1",
+  "supervisor_base_url": "<redacted>",
+  "supervisor": "OpenAICompatSupervisor",
+  "supervisor_model": "ivia/gemini-3.6-flash",
+  "supervisor_provider": "openai_compat",
+  "supervisor_tools": [
+   "inspect_population",
+   "adjust_objective",
+   "add_constraint",
+   "prune_population",
+   "request_llm_edit",
+   "ask_expert",
+   "note",
+   "stop_campaign"
+  ],
+  "supervisor_history_turns": 8,
+  "operator_batch_size": null,
+  "diverse_selection": true,
+  "diversity_prompt": true,
+  "expert": null,
+  "experiment": {
+   "name": "E4",
+   "description": "two-tier agent: worker triage and trigger-gated supervisor",
+   "isolates": "the system",
+   "population_size": 120,
+   "offspring_size": 70,
+   "max_unique_evals": 10000,
+   "freq_log": 100,
+   "patience": 10,
+   "diverse_selection": true,
+   "diversity_prompt": true,
+   "llm_operators": false,
+   "use_worker": true,
+   "use_supervisor": true,
+   "apply_worker_actions": false,
+   "blocked_tools": [],
+   "filter_alerts": false,
+   "supervisor_model": null,
+   "supervisor_on_worker_endpoint": false,
+   "supervisor_every_round": false,
+   "generations_per_round": 10,
+   "max_supervisor_calls": 12
+  },
+  "gateway_base_url": "<configured at run time>"
+ },
+ "results": {
+  "arm": "E4",
+  "seed": 5,
+  "rounds": 11,
+  "stopped_reason": "patience",
+  "supervisor_calls": 5,
+  "supervisor_suppressed": 0,
+  "escalations": 0,
+  "unescalated_high_stakes": 8,
+  "worker_calls": 11,
+  "tokens": {
+   "worker_in": 30939,
+   "worker_out": 3141,
+   "supervisor_in": 235781,
+   "supervisor_out": 36844,
+   "cache_creation": 0,
+   "cache_read": 209664
+  },
+  "auc_top1": 0.9896333999999999,
+  "auc_top10": 0.9846829150000002,
+  "auc_top100": 0.9590441220000001,
+  "top1": 0.99982,
+  "top10": 0.997593,
+  "top100": 0.9843916,
+  "unique_evals": 3539.0,
+  "max_unique_evals": 10000.0,
+  "stale_generations": 10.0,
+  "barren_generations": 0.0,
+  "supervisor_calls_per_1k_evals": 1.4128284826222097,
+  "mean_cadence": 10.0,
+  "results_hash": "3a518f4ba58cec62"
+ },
+ "events": 99,
+ "experiment": "E4"
+}
